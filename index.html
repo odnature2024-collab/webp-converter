@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebP Converter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>WebP Converter</h1>
+      <p class="subtitle">JPEG / PNG を WebP に変換</p>
+    </header>
+
+    <div id="dropZone" class="drop-zone">
+      <div class="drop-zone-content">
+        <svg class="drop-icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 16V4m0 0L8 8m4-4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-text">ここにファイルをドラッグ&ドロップ</p>
+        <p class="drop-subtext">または</p>
+        <button id="selectBtn" class="btn btn-select">ファイルを選択</button>
+        <p class="drop-hint">JPEG, PNG に対応</p>
+      </div>
+      <input type="file" id="fileInput" multiple accept="image/jpeg,image/png" hidden>
+    </div>
+
+    <div class="settings">
+      <div class="setting-row">
+        <label for="qualitySlider">品質</label>
+        <input type="range" id="qualitySlider" min="1" max="100" value="80">
+        <span id="qualityValue">80%</span>
+      </div>
+    </div>
+
+    <div id="resultsSection" class="results-section hidden">
+      <div class="results-header">
+        <h2>変換結果</h2>
+        <div class="results-actions">
+          <button id="clearBtn" class="btn btn-secondary">クリア</button>
+          <button id="downloadAllBtn" class="btn btn-primary">一括ダウンロード (ZIP)</button>
+        </div>
+      </div>
+      <div id="resultsList" class="results-list"></div>
+    </div>
+
+    <div id="browserWarning" class="warning hidden">
+      お使いのブラウザはWebP変換に対応していません。Chrome, Firefox, Safari, Edge の最新版をご利用ください。
+    </div>
+  </div>
+</body>
+</html>
